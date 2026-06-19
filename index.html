@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstroVenture | Immersive Space Tourism & Exploration Hub</title>
+    <meta name="description"
+        content="Embark on the ultimate cosmic journey. Explore custom space travel missions, configure capsules, and track interstellar coordinates in real-time.">
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header & Navigation -->
+    <header id="main-header">
+        <div class="nav-container">
+            <a href="#" class="logo" id="site-logo">
+                <i class="fa-solid fa-shuttle-space"></i> ASTROVENTURE
+            </a>
+            <button class="menu-toggle" id="menu-btn" aria-label="Toggle Navigation Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="nav-menu">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#configurator">Configure Trip</a></li>
+                <li><a href="#dashboard">Mission Control</a></li>
+            </ul>
+            <a href="#configurator" class="cta-btn">Book Flight</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="badge">Next Launch Window: August 2026</div>
+            <h1>The Next Frontier of Travel</h1>
+            <p>Step outside the atmosphere. Journey to orbit, land on extraterrestrial worlds, and witness the sunrise
+                over the curve of the Earth. Your interstellar voyage starts here.</p>
+            <div class="hero-btns">
+                <a href="#configurator" class="cta-btn">Start Customizing</a>
+                <a href="#destinations" class="btn-secondary">Explore Worlds</a>
+            </div>
+        </div>
+        <a href="#destinations" class="scroll-indicator">
+            <span>Scroll Down</span>
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </a>
+    </section>
+
+    <!-- Destinations Section -->
+    <section class="destinations" id="destinations">
+        <h2 class="section-title">Select Your World</h2>
+        <div class="destinations-grid">
+            <div class="destination-selector">
+                <div class="dest-tab active" data-dest="mars">
+                    <div class="dest-tab-info">
+                        <h3>Mars</h3>
+                        <p>The Rust-Colored Planet</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right dest-tab-arrow"></i>
+                </div>
+                <div class="dest-tab" data-dest="europa">
+                    <div class="dest-tab-info">
+                        <h3>Europa</h3>
+                        <p>Liquid Oceans Under Ice</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right dest-tab-arrow"></i>
+                </div>
+                <div class="dest-tab" data-dest="titan">
+                    <div class="dest-tab-info">
+                        <h3>Titan</h3>
+                        <p>Methane Lakes & Golden Haze</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right dest-tab-arrow"></i>
+                </div>
+                <div class="dest-tab" data-dest="kepler">
+                    <div class="dest-tab-info">
+                        <h3>Kepler-186f</h3>
+                        <p>Deep Space Exoplanet Voyage</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right dest-tab-arrow"></i>
+                </div>
+            </div>
+
+            <div class="glass-panel destination-details" id="destination-details-view">
+                <div class="dest-visual">
+                    <div class="glow-aura"></div>
+                    <div class="planet-ring" id="planet-ring-element" style="display:none;"></div>
+                    <div class="dest-image-container">
+                        <img src="mars.png" alt="Mars Destination" id="dest-img" class="dest-image">
+                    </div>
+                </div>
+                <div class="dest-text">
+                    <h2 id="dest-title">Mars</h2>
+                    <p class="dest-tagline" id="dest-tagline">The Rust-Colored Planet</p>
+                    <p class="dest-desc" id="dest-desc">Mars offers an breathtaking rust-red landscape of towering
+                        volcanoes, deep canyon networks, and frozen polar caps. It's the pioneer colony of humanity's
+                        multiplanetary future.</p>
+                    <div class="dest-stats">
+                        <div class="stat-box">
+                            <h4>Distance</h4>
+                            <p id="dest-distance">225M km</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>Travel Time</h4>
+                            <p id="dest-duration">150 Days</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>Gravity</h4>
+                            <p id="dest-gravity">0.38g</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Configurator & Booking Section -->
+    <section class="configurator" id="configurator">
+        <h2 class="section-title">Configure Your Voyage</h2>
+        <div class="booking-container">
+            <div class="glass-panel">
+                <form id="booking-form" onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <label for="select-destination">Destination</label>
+                        <select id="select-destination" class="custom-select">
+                            <option value="mars" data-price="250000">Mars — $250,000</option>
+                            <option value="europa" data-price="450000">Europa — $450,000</option>
+                            <option value="titan" data-price="600000">Titan — $600,000</option>
+                            <option value="kepler" data-price="1200000">Kepler-186f — $1,200,000</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Capsule Class</label>
+                        <div class="capsule-options">
+                            <div class="capsule-card selected" data-class="explorer" data-price="0">
+                                <i class="fa-solid fa-space-shuttle"></i>
+                                <h4>Explorer</h4>
+                                <span>Standard Berth</span>
+                            </div>
+                            <div class="capsule-card" data-class="cruiser" data-price="75000">
+                                <i class="fa-solid fa-rocket"></i>
+                                <h4>Cruiser</h4>
+                                <span>Double Space (+ $75k)</span>
+                            </div>
+                            <div class="capsule-card" data-class="firstclass" data-price="180000">
+                                <i class="fa-solid fa-user-astronaut"></i>
+                                <h4>Imperial</h4>
+                                <span>Panoramic Dome (+ $180k)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Expedition Add-ons</label>
+                        <div class="addons-grid">
+                            <div class="addon-item" data-price="25000">
+                                <input type="checkbox" id="addon-spacewalk" value="spacewalk">
+                                <div class="addon-label">
+                                    <h5>Extravehicular Spacewalk</h5>
+                                    <p>Tethered outer-hull walk (+ $25,000)</p>
+                                </div>
+                            </div>
+                            <div class="addon-item" data-price="15000">
+                                <input type="checkbox" id="addon-gravity" value="gravity">
+                                <div class="addon-label">
+                                    <h5>Zero-G Fine Dining</h5>
+                                    <p>Michelin orbital cuisine (+ $15,000)</p>
+                                </div>
+                            </div>
+                            <div class="addon-item" data-price="35000">
+                                <input type="checkbox" id="addon-photography" value="photography">
+                                <div class="addon-label">
+                                    <h5>Interplanetary Drone Capture</h5>
+                                    <p>HD footage of your arrival (+ $35,000)</p>
+                                </div>
+                            </div>
+                            <div class="addon-item" data-price="50000">
+                                <input type="checkbox" id="addon-biosuit" value="biosuit">
+                                <div class="addon-label">
+                                    <h5>Custom Custom-fit Spacesuit</h5>
+                                    <p>Tailored bio-suit to keep (+ $50,000)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="passenger-name">Lead Passenger Name</label>
+                        <input type="text" id="passenger-name" class="form-input"
+                            placeholder="e.g. Commander Neil Armstrong" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="passenger-email">Galactic Communications (Email)</label>
+                        <input type="email" id="passenger-email" class="form-input" placeholder="e.g. neil@nasa.gov"
+                            required>
+                    </div>
+                </form>
+            </div>
+
+            <div class="glass-panel pricing-panel">
+                <h3
+                    style="font-family: var(--font-display); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px;">
+                    Price Calculation</h3>
+                <div class="price-breakdown">
+                    <div class="price-row">
+                        <span>Base Fare</span>
+                        <span id="calc-base">$250,000</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Cabin Upgrade</span>
+                        <span id="calc-cabin">$0</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Add-ons</span>
+                        <span id="calc-addons">$0</span>
+                    </div>
+                    <div class="price-row total">
+                        <span>Est. Total</span>
+                        <span id="calc-total">$250,000</span>
+                    </div>
+                </div>
+                <button type="submit" form="booking-form" class="book-submit-btn" id="confirm-booking-btn">Confirm
+                    Reservation</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Space Training Academy Section -->
+    <section class="academy" id="academy">
+        <h2 class="section-title">Space Academy</h2>
+        <p style="text-align: center; color: var(--text-muted); max-width: 600px; margin: -30px auto 40px; line-height: 1.6;">Before you ascend, you must prepare. Every cadet is required to complete essential pre-flight simulations. Test your readiness below.</p>
+        
+        <div class="academy-grid">
+            <!-- Training Progress card -->
+            <div class="glass-panel academy-card">
+                <div class="academy-header">
+                    <i class="fa-solid fa-graduation-cap academy-icon"></i>
+                    <h3>Prep Curriculum</h3>
+                </div>
+                <ul class="curriculum-list">
+                    <li class="curr-item completed" id="curr-med">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <div>
+                            <h5>Medical Clearance</h5>
+                            <p>Gravity acceleration tolerance check.</p>
+                        </div>
+                    </li>
+                    <li class="curr-item" id="curr-zerog">
+                        <i class="fa-solid fa-circle" id="check-zerog"></i>
+                        <div>
+                            <h5>Zero-G Drift Control</h5>
+                            <p>Maneuvering with jetpack thrusters.</p>
+                        </div>
+                    </li>
+                    <li class="curr-item" id="curr-reentry">
+                        <i class="fa-solid fa-circle" id="check-reentry"></i>
+                        <div>
+                            <h5>Atmospheric Re-entry</h5>
+                            <p>Calculating heat shield vector descent.</p>
+                        </div>
+                    </li>
+                </ul>
+                <div class="total-progress">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 8px;">
+                        <span>Your Readiness</span>
+                        <span id="academy-percent-val">33%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="academy-progress-fill" style="width: 33%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zero G simulator interactive card -->
+            <div class="glass-panel academy-card">
+                <div class="academy-header">
+                    <i class="fa-solid fa-user-astronaut academy-icon"></i>
+                    <h3>Zero-G Simulator</h3>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 20px;">Use the reaction thrusters to stabilize the astronaut drifting away in the void.</p>
+                <div class="sim-display" id="zerog-sim-box">
+                    <i class="fa-solid fa-user-astronaut drifting-astro" id="drifting-astronaut"></i>
+                    <div class="sim-alert" id="sim-status-alert">DRIFTING OUT OF RANGE</div>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="cta-btn btn-sim-action" id="stabilize-thruster-btn" style="flex: 1; padding: 12px; font-size: 0.85rem;"><i class="fa-solid fa-fire"></i> Fire Thrusters</button>
+                    <button class="btn-secondary btn-sim-action" id="reset-thruster-btn" style="padding: 12px; font-size: 0.85rem;"><i class="fa-solid fa-arrows-rotate"></i></button>
+                </div>
+            </div>
+
+            <!-- Reentry calculator simulator card -->
+            <div class="glass-panel academy-card">
+                <div class="academy-header">
+                    <i class="fa-solid fa-gauge-high academy-icon"></i>
+                    <h3>Re-entry Flight Deck</h3>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 20px;">Adjust the pod's descent vector to enter the atmosphere safely without burning or bouncing.</p>
+                
+                <div class="reentry-spec-box">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 8px;">
+                        <span>Re-entry Angle</span>
+                        <span id="reentry-angle-val" style="color: var(--accent); font-weight: bold;">3.5°</span>
+                    </div>
+                    <input type="range" id="reentry-angle-slider" min="1.0" max="9.0" step="0.1" value="3.5" style="width: 100%; margin-bottom: 20px; accent-color: var(--accent);">
+                    
+                    <div class="sim-display reentry-display" id="reentry-hull-temp-box">
+                        <div class="temp-val-glow">Hull Temp: <span id="reentry-temp">300°C</span></div>
+                        <div class="vector-status" id="reentry-vector-status" style="color: #ef4444;">SHALLOW ANGLE (BOUNCING)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Control Dashboard -->
+    <section class="dashboard" id="dashboard">
+        <h2 class="section-title">Mission Control</h2>
+        <div class="dashboard-grid">
+            <div class="glass-panel dash-card">
+                <div class="dash-header">
+                    <h3>Next Launch</h3>
+                    <div class="dash-status ping"></div>
+                </div>
+                <div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; text-align: center;">T-Minus to Departure</p>
+                    <div class="countdown-timer">
+                        <div class="time-unit">
+                            <span class="num" id="timer-days">42</span>
+                            <span class="label">Days</span>
+                        </div>
+                        <div class="time-unit">
+                            <span class="num" id="timer-hours">15</span>
+                            <span class="label">Hrs</span>
+                        </div>
+                        <div class="time-unit">
+                            <span class="num" id="timer-mins">08</span>
+                            <span class="label">Mins</span>
+                        </div>
+                        <div class="time-unit">
+                            <span class="num" id="timer-secs">47</span>
+                            <span class="label">Secs</span>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    style="font-size: 0.85rem; color: var(--text-muted); text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 15px;">
+                    <i class="fa-solid fa-location-crosshairs"></i> Launch Pad 39-B, Kennedy Space Center
+                </div>
+            </div>
+
+            <div class="glass-panel dash-card">
+                <div class="dash-header">
+                    <h3>Interstellar Orbit</h3>
+                    <div class="dash-status"></div>
+                </div>
+                <div class="orbit-visual">
+                    <div class="orbit-sun"></div>
+                    <div class="orbit-planet-dot"></div>
+                </div>
+                <div
+                    style="font-size: 0.85rem; color: var(--text-muted); text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 15px;">
+                    Voyager 3 Speed: <span style="color: var(--secondary);" id="voyager-speed">48,220 km/h</span>
+                </div>
+            </div>
+
+            <div class="glass-panel dash-card">
+                <div class="dash-header">
+                    <h3>Telemetry Feeds</h3>
+                    <div class="dash-status"></div>
+                </div>
+                <div>
+                    <div class="telemetry-row">
+                        <span>Solar Radiation</span>
+                        <span id="telemetry-rad">Normal (1.4 Sv)</span>
+                    </div>
+                    <div class="telemetry-row">
+                        <span>Cabin Pressure</span>
+                        <span id="telemetry-press">101.3 kPa</span>
+                    </div>
+                    <div class="telemetry-row">
+                        <span>Hull Integrity</span>
+                        <span id="telemetry-hull">99.8%</span>
+                    </div>
+                    <div class="telemetry-row">
+                        <span>Galactic Communications</span>
+                        <span id="telemetry-comms">Signal Stable</span>
+                    </div>
+                </div>
+                <div
+                    style="font-size: 0.85rem; color: var(--text-muted); text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 15px;">
+                    Sector Coordinate: <span style="color: var(--accent);" id="sector-coord">349.52-DEC-A</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Confirmation popup -->
+    <div class="modal" id="confirmation-modal">
+        <div class="glass-panel modal-content">
+            <i class="fa-regular fa-circle-check modal-icon"></i>
+            <h3>Reservation Successful</h3>
+            <p id="modal-msg">Congratulations, Commander! Your voyage reservation request has been transmitted via deep
+                space communications. A booking agent will reach out in light-minutes.</p>
+            <button class="cta-btn" id="close-modal-btn">Dismiss Feed</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>AstroVenture</h3>
+                <p>Creating beautiful gateways to the stars. Pioneer space tourism, orbital dining, and deep-space
+                    habitats since 2035.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Destinations</h4>
+                <ul>
+                    <li><a href="#destinations">Mars</a></li>
+                    <li><a href="#destinations">Europa</a></li>
+                    <li><a href="#destinations">Titan</a></li>
+                    <li><a href="#destinations">Kepler-186f</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Legal & Info</h4>
+                <ul>
+                    <li><a href="#">Waivers</a></li>
+                    <li><a href="#">Galactic Treaty</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AstroVenture Inc. Ad Astra Per Aspera.</p>
+            <p>Designed with ❤️ for deep space pioneers.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
